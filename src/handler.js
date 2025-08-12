@@ -125,6 +125,18 @@ const editBooksByIdHandler = (request, h) => {
   const index = books.findIndex((book) => book.id === id);
 
   if (index !== -1) {
+    books[index] = {
+      ...books[index],
+      name,
+      year,
+      author,
+      summary,
+      publisher,
+      pageCount,
+      readPage,
+      reading,
+      updatedAt,
+    };
     if (!books[index].name) {
       const response = h.response({
         status: "fail",
@@ -141,19 +153,6 @@ const editBooksByIdHandler = (request, h) => {
       response.code(400);
       return response;
     } else {
-      books[index] = {
-        ...books[index],
-        name,
-        year,
-        author,
-        summary,
-        publisher,
-        pageCount,
-        readPage,
-        reading,
-        updatedAt,
-      };
-
       const response = h.response({
         status: "success",
         message: "Buku berhasil diperbarui",
