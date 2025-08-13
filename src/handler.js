@@ -66,16 +66,37 @@ const addBooksHandler = (request, h) => {
 };
 
 const getAllBooksHandler = (request, h) => {
-  if (books.length > 0) {
-    const filteredBooks = books.map((book) => ({
-      id: book.id,
-      name: book.name,
-      publisher: book.publisher,
-    }));
+  const { name, finished, reading } = request.query;
+
+  let filteredBooks = books;
+
+  if (filteredBooks.length > 0) {
+    if (name) {
+      filteredBooks = books.filter((book) => {
+        return book.name.toLowerCase().includes(name.toLowerCase());
+      });
+    }
+    if (reading === "0" || reading === "1") {
+      const isReading = reading === "1";
+      filteredBooks = filteredBooks.filter(
+        (book) => book.reading === isReading
+      );
+    }
+    if (finished === "0" || finished === "1") {
+      const isFinished = finished === "1";
+      filteredBooks = filteredBooks.filter(
+        (book) => book.finished === isFinished
+      );
+    }
+
     const response = h.response({
       status: "success",
       data: {
-        books: filteredBooks,
+        books: filteredBooks.map((book) => ({
+          id: book.id,
+          name: book.name,
+          publisher: book.publisher,
+        })),
       },
     });
     response.code(200);
